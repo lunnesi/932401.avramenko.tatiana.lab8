@@ -1,0 +1,17 @@
+{
+  "name": "personal-todo-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Личный трекер задач на HTML, CSS, JavaScript, Express и встроенном SQLite API Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
