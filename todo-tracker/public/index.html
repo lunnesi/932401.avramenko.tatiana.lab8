@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="Личный трекер задач с приоритетами, статусами и фильтрацией.">
+  <title>Мои задачи — Daymark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Daymark — главная страница">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M8 16.5 13.2 21.5 24 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>daymark<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-note">
+        <span class="online-dot" aria-hidden="true"></span>
+        Ваше пространство для планов
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-section" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">ЛИЧНАЯ ПРОДУКТИВНОСТЬ</p>
+          <h1 id="page-title">Мои задачи<span class="heading-period">.</span></h1>
+          <p class="welcome-copy">Большие планы начинаются с одного небольшого шага.</p>
+        </div>
+        <button class="button button-primary add-task-button" id="add-task-button" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+          Новая задача
+        </button>
+      </section>
+
+      <section class="overview-grid" aria-label="Общая статистика задач">
+        <article class="stat-card stat-card-main">
+          <div class="stat-card-top">
+            <span class="stat-label">Всего задач</span>
+            <span class="stat-icon stat-icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            </span>
+          </div>
+          <p class="stat-value" id="stat-total">0</p>
+          <p class="stat-caption">Все ваши планы в одном месте</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">В процессе</span>
+            <span class="stat-icon stat-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+          </div>
+          <p class="stat-value" id="stat-progress">0</p>
+          <p class="stat-caption">Задачи, над которыми вы работаете</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Выполнено</span>
+            <span class="stat-icon stat-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            </span>
+          </div>
+          <p class="stat-value" id="stat-done">0</p>
+          <p class="stat-caption">Маленькие победы каждый день</p>
+        </article>
+      </section>
+
+      <section class="progress-panel" aria-labelledby="progress-title">
+        <div class="progress-copy">
+          <div>
+            <p class="section-kicker">ВАШ РЕЗУЛЬТАТ</p>
+            <h2 id="progress-title">Движение вперёд</h2>
+          </div>
+          <p class="progress-percent" id="progress-percent">0%</p>
+        </div>
+        <div class="progress-track" id="progressbar" role="progressbar" aria-label="Процент выполненных задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+        <p class="progress-caption" id="progress-caption">Добавьте первую задачу, чтобы начать.</p>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-title">
+        <div class="tasks-heading-row">
+          <div>
+            <p class="section-kicker">ВАШ СПИСОК</p>
+            <div class="tasks-title-line">
+              <h2 id="tasks-title">Задачи</h2>
+              <span class="task-count" id="visible-count">0</span>
+            </div>
+          </div>
+          <button class="button button-secondary desktop-add-button" id="desktop-add-task-button" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            Добавить
+          </button>
+        </div>
+
+        <div class="filters-panel" aria-label="Поиск, фильтры и сортировка задач">
+          <label class="search-field">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4 4"/></svg>
+            <span class="sr-only">Поиск по задачам</span>
+            <input id="search-input" type="search" maxlength="120" placeholder="Найти задачу..." autocomplete="off">
+          </label>
+
+          <label class="filter-control">
+            <span class="sr-only">Фильтр по статусу</span>
+            <select id="status-filter">
+              <option value="all">Все статусы</option>
+              <option value="pending">Ожидают</option>
+              <option value="in_progress">В процессе</option>
+              <option value="done">Выполнены</option>
+            </select>
+          </label>
+
+          <label class="filter-control">
+            <span class="sr-only">Фильтр по приоритету</span>
+            <select id="priority-filter">
+              <option value="all">Все приоритеты</option>
+              <option value="high">Высокий</option>
+              <option value="medium">Средний</option>
+              <option value="low">Низкий</option>
+            </select>
+          </label>
+
+          <label class="filter-control sort-control">
+            <span class="sr-only">Сортировка по дате создания</span>
+            <select id="sort-select">
+              <option value="newest">Сначала новые</option>
+              <option value="oldest">Сначала старые</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="task-list" id="task-list" aria-live="polite" aria-busy="false"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none">
+              <rect x="15" y="12" width="42" height="50" rx="8" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M26 27h20M26 37h20M26 47h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="m45 52 4 4 8-9" stroke="#71A88C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 id="empty-title">Пока здесь пусто</h3>
+          <p id="empty-copy">Добавьте первую задачу — и пусть дела двигаются вперёд.</p>
+          <button class="button button-primary" id="empty-add-button" type="button">Создать задачу</button>
+          <button class="text-button" id="reset-filters-button" type="button" hidden>Сбросить фильтры</button>
+        </div>
+
+        <p class="results-error" id="load-error" role="alert" hidden></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>daymark<span class="brand-dot">.</span></span>
+      <span>Один шаг за раз.</span>
+    </footer>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form class="dialog-form" id="task-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="section-kicker">ВАШ ПЛАН</p>
+          <h2 id="dialog-title">Новая задача</h2>
+        </div>
+        <button class="icon-button dialog-close" id="close-dialog-button" type="button" aria-label="Закрыть окно">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+
+      <div class="form-error" id="form-error" role="alert" hidden></div>
+
+      <label class="form-field" for="task-title">
+        <span>Название задачи <span class="required-mark" aria-hidden="true">*</span></span>
+        <input id="task-title" name="title" type="text" maxlength="120" placeholder="Например, подготовить проект" required autocomplete="off">
+        <span class="field-hint">До 120 символов</span>
+      </label>
+
+      <label class="form-field" for="task-description">
+        <span>Описание</span>
+        <textarea id="task-description" name="description" rows="4" maxlength="1000" placeholder="Добавьте детали, которые помогут выполнить задачу..."></textarea>
+        <span class="field-hint">До 1000 символов</span>
+      </label>
+
+      <div class="form-row">
+        <label class="form-field" for="task-priority">
+          <span>Приоритет</span>
+          <select id="task-priority" name="priority">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </label>
+        <label class="form-field" for="task-status">
+          <span>Статус</span>
+          <select id="task-status" name="status">
+            <option value="pending">Ожидает</option>
+            <option value="in_progress">В процессе</option>
+            <option value="done">Выполнена</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-dialog-button" type="button">Отмена</button>
+        <button class="button button-primary" id="save-task-button" type="submit">Сохранить задачу</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
